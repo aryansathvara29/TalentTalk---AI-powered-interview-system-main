@@ -45,7 +45,7 @@ class AgentState(TypedDict):
 # --- LLM and Embeddings ---
 llm = init_chat_model("google_genai:gemini-2.5-flash-lite-preview-06-17")
 evaluator_llm = init_chat_model("google_genai:gemini-2.5-flash-lite-preview-06-17", temperature=0.0)
-embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
 # --- Prompts ---
 interviewer_prompt = PromptTemplate(
