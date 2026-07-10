@@ -33,8 +33,8 @@ class AgentState(TypedDict):
     pdf_path: str | None
 
 # --- LLM and Embeddings ---
-llm = init_chat_model("google_genai:gemini-2.5-flash-lite-preview-06-17")
-evaluator_llm = init_chat_model("google_genai:gemini-2.5-flash-lite-preview-06-17", temperature=0.0)
+llm = init_chat_model("google_genai:gemini-2.5-flash")
+evaluator_llm = init_chat_model("google_genai:gemini-2.5-flash", temperature=0.0)
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
 # --- Prompts ---

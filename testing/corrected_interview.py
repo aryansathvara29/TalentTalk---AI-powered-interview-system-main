@@ -51,7 +51,7 @@ def setup_interview_system(pdf_path: str, resume_path: str):
         tuple: (app, llm, embeddings) - compiled workflow, language model, and embeddings
     """
     # Initialize the language model and embeddings
-    llm = init_chat_model("google_genai:gemini-2.5-flash-lite-preview-06-17")
+    llm = init_chat_model("google_genai:gemini-2.5-flash")
     embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     
     # Load documents
