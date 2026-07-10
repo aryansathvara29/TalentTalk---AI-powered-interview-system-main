@@ -52,7 +52,7 @@ def setup_interview_system(pdf_path: str, resume_path: str):
     """
     # Initialize the language model and embeddings
     llm = init_chat_model("google_genai:gemini-2.5-flash-lite-preview-06-17")
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
     
     # Load documents
     if not os.path.exists(pdf_path):
