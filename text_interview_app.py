@@ -7,6 +7,11 @@ import os
 import json
 import pprint
 
+def get_content(content):
+    if isinstance(content, list):
+        return "\n".join([str(c.get("text", c) if isinstance(c, dict) else c) for c in content])
+    return str(content)
+
 st.set_page_config(page_title="Talent Talk", layout="wide")
 st.title("Talent Talk")
 st.markdown("*AI-powered technical interviews with dynamic resume analysis*")
@@ -24,7 +29,7 @@ def display_app_state():
             for i, msg in enumerate(state_copy["messages"]):
                 msg_type = type(msg).__name__
                 if hasattr(msg, "content"):
-                    content = f"{msg_type}: {msg.content}"
+                    content = f"{msg_type}: {get_content(msg.content)}"
                 else:
                     content = f"{msg_type}: {str(msg)}"
                 messages_str.append(content)
@@ -144,7 +149,7 @@ if st.button("Send") and user_input:
     interview_ended = False
     if st.session_state.state["messages"]:
         for msg in reversed(st.session_state.state["messages"]):
-            if isinstance(msg, AIMessage) and "that's it for today" in msg.content.lower():
+            if isinstance(msg, AIMessage) and "that's it for today" in get_content(msg.content).lower():
                 interview_ended = True
                 st.info("Interview has ended. Generating evaluation and report...")
                 break
@@ -195,14 +200,14 @@ if st.button("Send") and user_input:
 st.subheader("Transcript")
 for m in st.session_state.state["messages"]:
     if isinstance(m, HumanMessage):
-        st.markdown(f"**Candidate:** {m.content}")
+        st.markdown(f"**Candidate:** {get_content(m.content)}")
     elif isinstance(m, AIMessage):
-        st.markdown(f"**AI Recruiter:** {m.content}")
+        st.markdown(f"**AI Recruiter:** {get_content(m.content)}")
 
 # Check if interview has ended but evaluation hasn't been generated
 interview_ended = False
 for msg in reversed(st.session_state.state.get("messages", [])):
-    if isinstance(msg, AIMessage) and "that's it for today" in msg.content.lower():
+    if isinstance(msg, AIMessage) and "that's it for today" in get_content(msg.content).lower():
         interview_ended = True
         break
 
